@@ -1,5 +1,6 @@
 import os
 import hashlib
+from typing import Union
 import requests
 import base64
 import json
@@ -90,7 +91,7 @@ def b64(data: bytes, urlsafe: bool) -> str:
     return enc(data).decode("ascii")
 
 
-def build_encrypted_field(iv_hex16: str | None = None, urlsafe_b64: bool = False) -> str:
+def build_encrypted_field(iv_hex16: Union[str, None] = None, urlsafe_b64: bool = False) -> str:
     key = ENCRYPTED_FIELD_KEY.encode("ascii")
     iv_hex = iv_hex16 or random_iv_hex16()
     iv = iv_hex.encode("ascii")
