@@ -12,6 +12,9 @@ Pastikan untuk:
 2. Melindungi file `user_database.json` dengan izin file yang ketat (misalnya, `chmod 600`).
 3. Menggunakan variabel lingkungan untuk token bot dan kredensial sensitif lainnya.
 """
+from dotenv import load_dotenv
+load_dotenv()
+
 import logging
 import os
 import json
@@ -345,8 +348,6 @@ async def cancel_flow(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
 # --- Fungsi Utama ---
 def main() -> None:
     logger.info("Memulai bot...")
-    from dotenv import load_dotenv
-    load_dotenv()
     if not (os.getenv("BASE_API_URL") and os.getenv("BASE_CIAM_URL")):
         logger.error("Variabel .env tidak diatur!")
         return
