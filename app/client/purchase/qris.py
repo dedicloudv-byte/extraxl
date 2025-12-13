@@ -5,6 +5,7 @@ import base64
 import qrcode
 
 import time
+from typing import List
 import requests
 from app.client.engsel import *
 from app.client.encrypt import API_KEY, decrypt_xdata, encryptsign_xdata, java_like_timestamp, get_x_signature_payment
@@ -13,7 +14,7 @@ from app.type_dict import PaymentItem
 def settlement_qris(
     api_key: str,
     tokens: dict,
-    items: list[PaymentItem],
+    items: List[PaymentItem],
     payment_for: str,
     ask_overwrite: bool,
     overwrite_amount: int = -1,
@@ -210,7 +211,7 @@ def get_qris_code(
 def show_qris_payment(
     api_key: str,
     tokens: dict,
-    items: list[PaymentItem],
+    items: List[PaymentItem],
     payment_for: str,
     ask_overwrite: bool,
     overwrite_amount: int = -1,

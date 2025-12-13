@@ -1,6 +1,7 @@
 import os
 import json
 import time
+from typing import Optional
 from app.client.ciam import get_new_token
 from app.client.engsel import get_profile
 from app.util import ensure_api_key
@@ -187,7 +188,7 @@ class Auth:
 
         return self.active_user
 
-    def get_active_tokens(self) -> dict | None:
+    def get_active_tokens(self) -> Optional[dict]:
         active_user = self.get_active_user()
         return active_user["tokens"] if active_user else None
 

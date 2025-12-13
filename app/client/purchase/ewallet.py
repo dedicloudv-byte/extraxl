@@ -8,11 +8,12 @@ from datetime import datetime, timezone, timedelta
 from app.client.engsel import BASE_API_URL, UA, intercept_page, send_api_request
 from app.client.encrypt import API_KEY, decrypt_xdata, encryptsign_xdata, java_like_timestamp, get_x_signature_payment
 from app.type_dict import PaymentItem
+from typing import List
 
 def settlement_multipayment(
     api_key: str,
     tokens: dict,
-    items: list[PaymentItem],
+    items: List[PaymentItem],
     wallet_number: str,
     payment_method,
     payment_for,
@@ -167,7 +168,7 @@ def settlement_multipayment(
 def show_multipayment(
     api_key: str,
     tokens: dict,
-    items: list[PaymentItem],
+    items: List[PaymentItem],
     payment_for,
     ask_overwrite: bool,
     overwrite_amount: int = -1,

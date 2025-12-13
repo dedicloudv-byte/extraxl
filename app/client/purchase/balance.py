@@ -1,4 +1,5 @@
 from datetime import timezone, datetime
+from typing import List
 import json
 import time
 import uuid
@@ -11,7 +12,7 @@ from app.type_dict import PaymentItem
 def settlement_balance(
     api_key: str,
     tokens: dict,
-    items: list[PaymentItem],
+    items: List[PaymentItem],
     payment_for: str,
     ask_overwrite: bool,
     overwrite_amount: int = -1,
