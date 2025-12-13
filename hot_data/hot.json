@@ -1,0 +1,20 @@
+[
+  {
+    "family_name": "Xtra Combo Mini",
+    "variant_name": "Reguler",
+    "option_name": "1.5GB",
+    "family_code": "XML-D-XCM-R",
+    "variant_code": "XML-V-XCM-R",
+    "order": 1,
+    "is_enterprise": false
+  },
+  {
+    "family_name": "Xtra Combo Mini",
+    "variant_name": "Reguler",
+    "option_name": "4GB",
+    "family_code": "XML-D-XCM-R",
+    "variant_code": "XML-V-XCM-R",
+    "order": 2,
+    "is_enterprise": false
+  }
+]
