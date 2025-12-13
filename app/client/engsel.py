@@ -1,6 +1,7 @@
 import logging
 logger = logging.getLogger(__name__)
 
+from typing import Optional
 import os
 import json
 import uuid
@@ -108,8 +109,8 @@ def get_family(
     api_key: str,
     tokens: dict,
     family_code: str,
-    is_enterprise: bool | None = None,
-    migration_type: str | None = None
+    is_enterprise: Optional[bool] = None,
+    migration_type: Optional[str] = None
 ) -> dict:
     print("Fetching package family...")
 
@@ -300,9 +301,9 @@ def get_package_details(
     family_code: str,
     variant_code: str,
     option_order: int,
-    is_enterprise: bool | None = None,
-    migration_type: str | None = None
-) -> dict | None:
+    is_enterprise: Optional[bool] = None,
+    migration_type: Optional[str] = None
+) -> Optional[dict]:
     family_data = get_family(api_key, tokens, family_code, is_enterprise, migration_type)
     if not family_data:
         print(f"Gagal mengambil data family untuk {family_code}.")
